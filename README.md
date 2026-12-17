@@ -1,8 +1,28 @@
 # 8x.life Redesign: Product Design & Engineering Case Study
 
+[![Quality Gate](https://github.com/asteroidcrib729/8x-life-redesign/actions/workflows/quality-gate.yml/badge.svg?branch=main)](https://github.com/asteroidcrib729/8x-life-redesign/actions/workflows/quality-gate.yml)
+[![CodeQL](https://github.com/asteroidcrib729/8x-life-redesign/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/asteroidcrib729/8x-life-redesign/actions/workflows/codeql.yml)
+[![Dependency Security](https://github.com/asteroidcrib729/8x-life-redesign/actions/workflows/dependency-security.yml/badge.svg?branch=main)](https://github.com/asteroidcrib729/8x-life-redesign/actions/workflows/dependency-security.yml)
+[![Secret Scanning](https://github.com/asteroidcrib729/8x-life-redesign/actions/workflows/secret-scanning.yml/badge.svg?branch=main)](https://github.com/asteroidcrib729/8x-life-redesign/actions/workflows/secret-scanning.yml)
+[![Prettier Formatting Validation](https://github.com/asteroidcrib729/8x-life-redesign/actions/workflows/prettier.yml/badge.svg?branch=main)](https://github.com/asteroidcrib729/8x-life-redesign/actions/workflows/prettier.yml)
+[![Workflow Validation](https://github.com/asteroidcrib729/8x-life-redesign/actions/workflows/workflow-validation.yml/badge.svg?branch=main)](https://github.com/asteroidcrib729/8x-life-redesign/actions/workflows/workflow-validation.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](./LICENSE)
+
 > **Assignment:** Redesign [`8x.life`](https://8x.life/) in the editorial style of [`e2.vc`](https://e2.vc/) to make the right builders want to work at 8x and give the wrong people a clear reason to self-select out.
 
 Live production URL: **[`8x-life-faraz.vercel.app`](https://8x-life-faraz.vercel.app)**
+
+---
+
+## Visual Previews
+
+| Desktop Hero (`1440x900`)                               | Mobile Responsive (`390x844`)                         |
+| :------------------------------------------------------ | :---------------------------------------------------- |
+| ![Desktop Hero Preview](./docs/images/desktop-hero.png) | ![Mobile Hero Preview](./docs/images/mobile-view.png) |
+
+### Live Verticals & Polarity Shift (`#fcf7f0` -> `#1c2121`)
+
+![Desktop Live Verticals Preview](./docs/images/desktop-verticals.png)
 
 ---
 
@@ -40,10 +60,10 @@ Live production URL: **[`8x-life-faraz.vercel.app`](https://8x-life-faraz.vercel
 
 ## 4. Tech Stack & Local Setup
 
-- **Framework:** Next.js `16.4.6` (App Router, Cache Components + Partial Prerender, React Compiler)
-- **Styling:** Tailwind CSS v4 + `Inter Tight`, `Newsreader`, `Geist Mono`
-- **Database:** PostgreSQL via Prisma ORM `7.10.1` (`@prisma/adapter-pg` + `@vercel/functions`)
-- **Formatting & Tooling:** Prettier (`prettier-plugin-tailwindcss`), ESLint, TypeScript, `.vscode/settings.json`
+- **Framework:** Next.js `16.5.3` (App Router, Cache Components + Partial Prerender, React Compiler)
+- **Styling:** Tailwind CSS `4.3.5` + `Inter Tight`, `Newsreader`, `Geist Mono`
+- **Database:** PostgreSQL via Prisma ORM `7.10.1` (`@prisma/adapter-pg` + `@vercel/functions` `4.0.3`)
+- **Formatting & Security Tooling:** Prettier (`prettier-plugin-tailwindcss`), ESLint, TypeScript `6.0.3`, CodeQL, `gitleaks`, `actionlint`, `.vscode/settings.json`
 
 ### Local Development
 
@@ -70,17 +90,20 @@ npm run dev
 ```bash
 npm run format:check
 npm run lint
-npm exec tsc -- --noEmit
+npm run typecheck
+npm run lint:workflows
+npm run security:secrets
 npm run build
 ```
 
 ---
 
-## 5. Planning & Documentation
+## 5. Planning, License & Documentation
 
-Full design audits, reference deconstructions, Iteration 1 architecture, and performance/content migration plans live under [`development-plans/`](./development-plans):
-
-- [`01-scout-8x-life.md`](./development-plans/01-scout-8x-life.md)
-- [`02-scout-e2-vc.md`](./development-plans/02-scout-e2-vc.md)
-- [`03-iteration-1-redesign-implementation-plan.md`](./development-plans/03-iteration-1-redesign-implementation-plan.md)
-- [`04-contingencies-performance-and-content-migration.md`](./development-plans/04-contingencies-performance-and-content-migration.md)
+- Licensed under the [MIT License](./LICENSE).
+- Design audits, reference deconstructions, implementation plans, and demonstration notes live under [`development-plans/`](./development-plans):
+  - [`01-scout-8x-life.md`](./development-plans/01-scout-8x-life.md)
+  - [`02-scout-e2-vc.md`](./development-plans/02-scout-e2-vc.md)
+  - [`03-iteration-1-redesign-implementation-plan.md`](./development-plans/03-iteration-1-redesign-implementation-plan.md)
+  - [`04-contingencies-performance-and-content-migration.md`](./development-plans/04-contingencies-performance-and-content-migration.md)
+  - [`05-demonstration-walkthrough-guide.md`](./development-plans/05-demonstration-walkthrough-guide.md)

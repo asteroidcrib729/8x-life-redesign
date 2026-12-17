@@ -3,7 +3,7 @@ const siteUrl = (process.argv[2] || "https://8x-life-faraz.vercel.app").replace(
   ""
 );
 
-async function checkEndpoint(url, { expectJson = false, expectImage = false } = {}) {
+async function fetchOnce(url, { expectJson = false, expectImage = false } = {}) {
   console.log(`-> GET ${url}`);
   const res = await fetch(url, {
     redirect: "manual",
@@ -13,11 +13,15 @@ async function checkEndpoint(url, { expectJson = false, expectImage = false } = 
 
   if (res.status >= 300 && res.status < 400) {
     const location = res.headers.get("location") || "";
-    throw new Error(`Unexpected redirect (${res.status}) on ${url} -> ${location}`);
+    const err = new Error(`Unexpected redirect (${res.status}) on ${url} -> ${location}`);
+    err.nonRetryable = true;
+    throw err;
   }
 
   if (res.status !== 200) {
-    throw new Error(`Expected HTTP 200 for ${url}, received ${res.status}`);
+    const err = new Error(`Expected HTTP 200 for ${url}, received ${res.status}`);
+    err.retryable = res.status >= 500;
+    throw err;
   }
 
   if (expectJson) {
@@ -38,12 +42,32 @@ async function checkEndpoint(url, { expectJson = false, expectImage = false } = 
 
   const html = await res.text();
   if (!html.includes("we orchestrate") || html.includes("Vercel Authentication")) {
-    throw new Error(
+    const err = new Error(
       `Homepage content check failed or returned Vercel auth gate on ${url}`
     );
+    err.nonRetryable = true;
+    throw err;
   }
 
   return { bytes: html.length };
+}
+
+async function checkEndpoint(url, options = {}) {
+  const maxAttempts = 3;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await fetchOnce(url, options);
+    } catch (error) {
+      const canRetry = !error?.nonRetryable && attempt < maxAttempts;
+      if (!canRetry) {
+        throw error;
+      }
+      console.warn(
+        `Attempt ${attempt}/${maxAttempts} failed for ${url} (${error.message}); retrying...`
+      );
+      await new Promise((resolve) => setTimeout(resolve, 2500));
+    }
+  }
 }
 
 async function main() {
