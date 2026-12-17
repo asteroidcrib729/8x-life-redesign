@@ -101,9 +101,10 @@ npm run build
 ## 5. Planning, License & Documentation
 
 - Licensed under the [MIT License](./LICENSE).
-- Design audits, reference deconstructions, implementation plans, and demonstration notes live under [`development-plans/`](./development-plans):
-  - [`01-scout-8x-life.md`](./development-plans/01-scout-8x-life.md)
-  - [`02-scout-e2-vc.md`](./development-plans/02-scout-e2-vc.md)
-  - [`03-iteration-1-redesign-implementation-plan.md`](./development-plans/03-iteration-1-redesign-implementation-plan.md)
-  - [`04-contingencies-performance-and-content-migration.md`](./development-plans/04-contingencies-performance-and-content-migration.md)
-  - [`05-demonstration-walkthrough-guide.md`](./development-plans/05-demonstration-walkthrough-guide.md)
+- Design audits, reference deconstructions, implementation plans, project memory, and demonstration guides live under [`docs/`](./docs):
+  - [`01-scout-8x-life.md`](./docs/01-scout-8x-life.md)
+  - [`02-scout-e2-vc.md`](./docs/02-scout-e2-vc.md)
+  - [`03-iteration-1-redesign-implementation-plan.md`](./docs/03-iteration-1-redesign-implementation-plan.md)
+  - [`04-contingencies-performance-and-content-migration.md`](./docs/04-contingencies-performance-and-content-migration.md)
+  - [`05-demonstration-walkthrough-guide.md`](./docs/05-demonstration-walkthrough-guide.md) ([HTML export](./docs/05-demonstration-walkthrough-guide.html))
+  - [`PROJECT-MEMORY.md`](./docs/PROJECT-MEMORY.md)

@@ -44,11 +44,11 @@ next-env.d.ts
 /src/generated/prisma
 /.local/
 
-# local AI editor and agent scaffolding (kept out of public showcase repo)
-.agents/
-.claude/
-.windsurf/
-AGENTS.md
-MEMORY.md
-skills-lock.json
+# local AI editor and agent scaffolding (kept out of root)
+/.agents/
+/.claude/
+/.windsurf/
+/AGENTS.md
+/MEMORY.md
+/skills-lock.json
 
