@@ -26,6 +26,20 @@ Live production URL: **[`8x-life-faraz.vercel.app`](https://8x-life-faraz.vercel
 
 ---
 
+## Architecture & Data Flow
+
+```mermaid
+flowchart LR
+  Browser["Visitor Browser"] -->|HTTPS| NextApp["Next.js 16 App Router (Vercel)"]
+  Monitor["GitHub Actions Monitor"] -->|"GET /, /api/health, /opengraph-image"| NextApp
+  NextApp -->|"/ (SSR / PPR: Vertical & CoreRole)"| Postgres["PostgreSQL (Prisma 7 + @prisma/adapter-pg)"]
+  NextApp -->|"POST /api/signals (revalidateTag)"| Postgres
+  NextApp -->|"GET /api/health (Cold-Wake Retry)"| Postgres
+  NextApp -->|"Outbound Role & Vertical Links"| External["8x.careers & Vertical Platforms"]
+```
+
+---
+
 ## 1. Analysis: What Was Broken on `8x.life`
 
 1. **Blurred Audience (`Core Team` vs. `250k+ Platform`):**  
