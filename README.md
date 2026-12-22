@@ -76,7 +76,7 @@ flowchart LR
 
 - **Framework:** Next.js `16.5.3` (App Router, Cache Components + Partial Prerender, React Compiler)
 - **Styling:** Tailwind CSS `4.3.5` + `Inter Tight`, `Newsreader`, `Geist Mono`
-- **Database:** PostgreSQL via Prisma ORM `7.10.1` (`@prisma/adapter-pg` + `@vercel/functions` `4.0.3`)
+- **Database:** PostgreSQL via Prisma ORM `7.10.1` (`@prisma/adapter-pg` + `@vercel/functions` `4.0.7`)
 - **Formatting & Security Tooling:** Prettier (`prettier-plugin-tailwindcss`), ESLint, TypeScript `6.0.3`, CodeQL, `gitleaks`, `actionlint`, `.vscode/settings.json`
 
 ### Local Development
