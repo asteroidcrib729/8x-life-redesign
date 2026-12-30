@@ -22,7 +22,7 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "@vercel/functions": "^4.0.7",
+    "@vercel/functions": "^4.0.9",
     "dotenv": "^18.0.10",
     "next": "16.5.3",
     "pg": "^8.23.1",
@@ -43,7 +43,7 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "prisma": "^7.10.1",
     "tailwindcss": "4.3.5",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "typescript": "^6.0.3"
   },
   "overrides": {
@@ -51,7 +51,7 @@
     "effect": "^3.22.6",
     "mysql2": "^3.27.0",
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.15"
+      "minimatch": "^11.0.31"
     }
   }
 }
